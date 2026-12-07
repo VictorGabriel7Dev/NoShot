@@ -10,18 +10,30 @@ import { translator, type Locale, type Translate } from "./messages";
 
 const STORAGE_KEY = "noshot-locale";
 
-const htmlLang: Record<Locale, string> = { zh: "zh-CN", en: "en", ja: "ja" };
+const htmlLang: Record<Locale, string> = {
+  zh: "zh-CN",
+  en: "en",
+  ja: "ja",
+  pt: "pt-BR",
+};
 
 function readLocale(): Locale {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "zh" || stored === "en" || stored === "ja") return stored;
+    if (
+      stored === "zh" ||
+      stored === "en" ||
+      stored === "ja" ||
+      stored === "pt"
+    )
+      return stored;
   } catch {
     /* storage unavailable */
   }
   const preferred = navigator.language.toLowerCase();
   if (preferred.startsWith("ja")) return "ja";
   if (preferred.startsWith("zh")) return "zh";
+  if (preferred.startsWith("pt")) return "pt";
   return "en";
 }
 
